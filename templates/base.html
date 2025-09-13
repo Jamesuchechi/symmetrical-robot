@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional portfolio showcasing projects, skills, and experience.">
+    <meta name="keywords" content="portfolio, projects, skills, contact">
+    <meta name="author" content="James Uchechi">
+    <title>{% block title %}James Uchechi - Portfolio{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" type="image/png" href="/static/images/favicon.png">
+</head>
+<body class="bg-dark-blue text-white">
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <a href="/" class="logo">James Uchechi</a>
+                <ul class="nav-links">
+                    <li><a href="/" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
+                    <li><a href="/about" class="{% if request.endpoint == 'about' %}active{% endif %}">About</a></li>
+                    <li><a href="/projects" class="{% if request.endpoint == 'projects_list' %}active{% endif %}">Projects</a></li>
+                    <li><a href="/skills" class="{% if request.endpoint == 'skills' %}active{% endif %}">Skills</a></li>
+                    <li><a href="/contact" class="{% if request.endpoint == 'contact' %}active{% endif %}">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; {{ year }} James Uchechi. All rights reserved.</p>
+            <div class="social-links">
+                {% set platforms = {'whatsapp': '', 'linkedin': '', 'facebook': '', 'tiktok': '', 'x': '', 'instagram': ''} %}
+                {% for sm in social_media %}
+                    {% if sm.platform.lower() in platforms %}
+                        {% set platforms = platforms | combine({sm.platform.lower(): sm.url}) %}
+                    {% endif %}
+                {% endfor %}
+                <a href="{{ platforms.whatsapp }}" target="_blank" class="social-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.1 3.9C17.7 1.5 14.4.3 11 .3 5.1.3.3 5.1.3 11c0 1.9.5 3.7 1.4 5.3L.3 21l4.7-1.4c1.5.9 3.2 1.4 5 1.4 5.9 0 10.7-4.8 10.7-10.7 0-2.8-1.1-5.5-3-7.4zm-9.1 15.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.8.8.8-2.7-.2-.3c-.8-1.3-1.2-2.8-1.2-4.3 0-5 4.1-9.1 9.1-9.1 2.4 0 4.7.9 6.4 2.6 1.7 1.7 2.6 4 2.6 6.4 0 5-4.1 9.1-9.1 9.1zm4.7-6.9c-.3-.1-.5-.2-.7-.3-.2-.1-1.2-.6-1.4-.7-.2-.1-.4-.1-.5.1-.2.2-.7.7-.9.9-.2.2-.3.2-.6.1s-1.3-.4-2.5-1.2c-.9-.6-1.5-1.3-1.7-1.5-.2-.2-.1-.3 0-.5.1-.1.2-.3.3-.4.1-.1.2-.2.2-.3.1-.1 0-.3 0-.4-.1-.2-.6-1.4-.8-1.9-.2-.5-.4-.4-.5-.4h-.4c-.2 0-.5.1-.7.3-.2.2-.7.7-.7 1.7s.7 2 1 2.2c.3.3 1.4 2.1 3.4 2.9.5.2.9.3 1.2.4.4.1.7.1 1-.1.3-.1 1-.8 1-1.5s-.1-.3-.3-.4z"/>
+                    </svg>
+                </a>
+                <a href="{{ platforms.linkedin }}" target="_blank" class="social-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0zM7.12 20.45H3.56V9.06h3.56v11.39zM5.34 7.68c-1.14 0-2.06-.92-2.06-2.06s.92-2.06 2.06-2.06 2.06.92 2.06 2.06-.92 2.06-2.06 2.06zm15.11 12.77h-3.56v-5.99c0-1.43-.51-2.41-1.79-2.41-1.08 0-1.72.72-2 1.41-.1.26-.12.62-.12 1v6.99H9.42V9.06h3.42v1.56c.47-.72 1.31-1.74 3.18-1.74 2.33 0 4.08 1.52 4.08 4.78v6.79z"/>
+                    </svg>
+                </a>
+                <a href="{{ platforms.facebook }}" target="_blank" class="social-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M24 1.72C24 .77 23.21 0 22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h11.06v-8.69H9.69v-3.38h3.14V9.06c0-3.1 1.89-4.79 4.65-4.79 1.32 0 2.46.1 2.79.14v3.23h-1.91c-1.5 0-1.79.71-1.79 1.76v2.31h3.58l-.47 3.38h-3.11V24h6.1c.98 0 1.77-.77 1.77-1.72V1.72z"/>
+                    </svg>
+                </a>
+                <a href="{{ platforms.tiktok }}" target="_blank" class="social-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19.59 6.69c-.92-.77-1.61-1.76-1.83-2.91-.09-.47-.13-.95-.13-1.44h-3.94v15.84c0 1.29-.78 2.44-1.97 2.91-.74.3-1.55.3-2.29 0-1.19-.47-1.97-1.62-1.97-2.91 0-.95.41-1.83 1.09-2.44.15-.13.31-.24.48-.34v-2.03c-.62.25-1.27.43-1.94.53-2.14.32-3.88 1.95-4.34 4.03-.23 1.03-.06 2.09.47 3.03.54.94 1.37 1.67 2.34 2.09 1.08.47 2.27.59 3.41.34 2.14-.47 3.88-2.09 4.34-4.22v-7.88c1.39.34 2.79.53 4.16.53v-3.91c-.38 0-.76-.03-1.13-.09-.37-.06-.74-.15-1.09-.28-.35-.13-.69-.29-1.03-.47z"/>
+                    </svg>
+                </a>
+                <a href="{{ platforms.x }}" target="_blank" class="social-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.6.75h2.45l-5.25 6.01 6.18 8.24h-4.93l-3.86-5.05-4.41 5.05H.39l5.61-6.43-5.93-7.82h5.07l3.49 4.61 4.03-4.61h2.45zm-1.76 14.86l-8.31-11h-1.77l8.31 11h1.77z"/>
+                    </svg>
+                </a>
+                <a href="{{ platforms.instagram }}" target="_blank" class="social-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.16c3.21 0 3.58.01 4.84.07 1.26.06 2.12.26 2.62.44.63.23 1.2.57 1.74 1.11s1.11 1.11 1.34 1.74c.18.5.38 1.36.44 2.62.06 1.26.07 1.63.07 4.84s-.01 3.58-.07 4.84c-.06 1.26-.26 2.12-.44 2.62-.23.63-.57 1.2-1.11 1.74s-1.11 1.11-1.74 1.34c-.5.18-1.36.38-2.62.44-1.26.06-1.63.07-4.84.07s-3.58-.01-4.84-.07c-1.26-.06-2.12-.26-2.62-.44-.63-.23-1.2-.57-1.74-1.11s-1.11-1.11-1.34-1.74c-.18-.5-.38-1.36-.44-2.62-.06-1.26-.07-1.63-.07-4.84s.01-3.58.07-4.84c.06-1.26.26-2.12.44-2.62.23-.63.57-1.2 1.11-1.74s1.11-1.11 1.74-1.34c.5-.18 1.36-.38 2.62-.44 1.26-.06 1.63-.07 4.84-.07m0-2.16C8.74 0 8.33 0 7.05.06c-1.29.06-2.17.27-2.94.57-.79.3-1.5.74-2.18 1.42s-1.12 1.39-1.42 2.18c-.3.77-.51 1.65-.57 2.94C0 8.33 0 8.74 0 12s0 3.67.06 4.95c.06 1.29.27 2.17.57 2.94.3.79.74 1.5 1.42 2.18s1.39 1.12 2.18 1.42c.77.3 1.65.51 2.94.57 1.28.06 1.69.06 4.95.06s3.67 0 4.95-.06c1.29-.06 2.17-.27 2.94-.57.79-.3 1.5-.74 2.18-1.42s1.12-1.39 1.42-2.18c.3-.77.51-1.65.57-2.94.06-1.28.06-1.69.06-4.95s0-3.67-.06-4.95c-.06-1.29-.27-2.17-.57-2.94-.3-.79-.74-1.5-1.42-2.18s-1.39-1.12-2.18-1.42c-.77-.3-1.65-.51-2.94-.57C15.67 0 15.26 0 12 0zm0 5.84c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm6.2-10.2c-.78 0-1.4.62-1.4 1.4s.62 1.4 1.4 1.4 1.4-.62 1.4-1.4-.62-1.4-1.4-1.4z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for hamburger menu -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}James Uchechi - {{ project.title }}{% endblock %}
+{% block content %}
+<section class="project-detail">
+    <div class="container">
+        <h2>{{ project.title }}</h2>
+        <img src="{{ project.image or '/static/images/placeholder.jpg' }}" alt="{{ project.title }}" class="project-image">
+        <p>{{ project.description }}</p>
+        {% if project.link %}
+        <a href="{{ project.link }}" class="project-link" target="_blank">View Project</a>
+        {% endif %}
+        <p><small>Category: {{ project.category or 'Uncategorized' }} | Created: {{ project.created_at.strftime('%Y-%m-%d') }}</small></p>
+    </div>
+</section>
+{% endblock %}

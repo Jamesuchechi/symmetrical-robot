@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}James Uchechi - About{% endblock %}
+{% block content %}
+<section class="about">
+    <div class="container">
+        <h2>About Me</h2>
+        <div class="about-content">
+            {% if about %}
+            <img src="{{ about.image or '/static/images/placeholder.jpg' }}" alt="James Uchechi" class="profile-image">
+            <div class="bio">
+                <p>{{ about.text }}</p>
+            </div>
+            {% else %}
+            <p>No About content available. Please add it in the admin panel.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}James Uchechi - Skills{% endblock %}
+{% block content %}
+<section class="skills">
+    <div class="container">
+        <h2>My Skills</h2>
+        <ul class="skills-list">
+            {% for skill in skills %}
+            <li>{{ skill.name }} ({{ skill.level }})</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% endblock %}

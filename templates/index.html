@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}James Uchechi - Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1 class="hero-title">Welcome to My Portfolio</h1>
+        <p class="hero-subtitle">I create innovative solutions with passion and expertise.</p>
+        <a href="/projects" class="cta-button">Explore My Work</a>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about">
+    <div class="container">
+        <h2>About Me</h2>
+        <div class="about-content">
+            {% if about %}
+            <img src="{{ about.image or '/static/images/placeholder.jpg' }}" alt="James Uchechi" class="profile-image">
+            <div class="bio">
+                <p>{{ about.text }}</p>
+            </div>
+            {% else %}
+            <p>No About content available. Please add it in the admin panel.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Projects -->
+<section class="featured-projects">
+    <div class="container">
+        <h2>Featured Projects</h2>
+        <div class="project-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                <img src="{{ project.image or '/static/images/placeholder.jpg' }}" alt="{{ project.title }}" class="project-image">
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description | truncate(150) }}</p>
+                <a href="{{ url_for('project_detail', slug=project.slug) }}" class="project-link">View Project</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Tech News Section -->
+<section class="tech-news">
+    <div class="container">
+        <h2>Latest Tech News</h2>
+        <div class="news-grid">
+            {% for news in tech_news %}
+            <article class="news-card">
+                <h3>{{ news.title }}</h3>
+                <p>{{ news.content | truncate(200) }}</p>
+                <a href="{{ news.url }}" target="_blank" class="news-link">Read More</a>
+                <p class="news-meta">Source: {{ news.source }} | Published: {{ news.published_at }}</p>
+            </article>
+            {% else %}
+            <p>No tech news available at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

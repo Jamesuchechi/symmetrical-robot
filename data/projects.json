@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Project One",
+    "slug": "project-one",
+    "short": "A small demo project",
+    "description": "<p>This is a longer description of Project One — what it does and technologies used.</p>",
+    "image": "images/project1.jpg",
+    "stack": ["Flask", "SQLite", "Vanilla JS"],
+    "url": "https://example.com"
+  },
+  {
+    "title": "Project Two",
+    "slug": "project-two",
+    "short": "Another demo",
+    "description": "<p>Details about project two.</p>",
+    "image": "images/project2.jpg",
+    "stack": ["React", "Flask API"],
+    "url": ""
+  }
+]

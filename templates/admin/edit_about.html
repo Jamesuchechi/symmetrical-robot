@@ -1,0 +1,198 @@
+{% extends 'admin/model/edit.html' %}
+
+{% block head %}
+    {{ super() }}
+    <style>
+        .image-preview {
+            max-width: 200px;
+            max-height: 200px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 180px;
+        }
+        .current-image {
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .help-text {
+            color: #6c757d;
+            font-size: 0.875rem;
+            margin-top: 5px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container-fluid">
+        <h1>
+            <i class="fa fa-user-circle"></i>
+            Edit About Section
+        </h1>
+        <div class="alert alert-info">
+            <i class="fa fa-info-circle"></i>
+            This section controls the content displayed on your portfolio's About page.
+        </div>
+        {{ super() }}
+    </div>
+{% endblock %}
+
+{% block form %}
+    <form method="POST" action="" enctype="multipart/form-data" class="admin-form">
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            <label for="text">{{ form.text.label }}</label>
+            {{ form.text(class="form-control", rows=8, placeholder="Enter your bio text here...") }}
+            {% if form.text.errors %}
+                <div class="text-danger">
+                    {% for error in form.text.errors %}
+                        <small>{{ error }}</small><br>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="help-text">
+                This text will be displayed on your About page. You can use HTML formatting.
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="image">{{ form.image.label }}</label>
+            
+            {% if model and model.image %}
+                <div class="current-image">
+                    <strong>Current Image:</strong>
+                    <div class="image-preview">
+                        <img src="{{ url_for('static', filename='images/' + model.image) }}" 
+                             alt="Current Profile Image" 
+                             onerror="this.style.display='none'">
+                    </div>
+                    <small>{{ model.image }}</small>
+                </div>
+            {% else %}
+                <div class="alert alert-warning">
+                    <i class="fa fa-exclamation-triangle"></i>
+                    No profile image currently set.
+                </div>
+            {% endif %}
+
+            {{ form.image(class="form-control-file") }}
+            {% if form.image.errors %}
+                <div class="text-danger">
+                    {% for error in form.image.errors %}
+                        <small>{{ error }}</small><br>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            <div class="help-text">
+                Upload a new profile image (JPG, PNG, GIF). Recommended size: 400x400px.
+                Leave empty to keep the current image.
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="fa fa-save"></i> Save Changes
+            </button>
+            <a href="{{ url_for('admin.index') }}" class="btn btn-secondary">
+                <i class="fa fa-times"></i> Cancel
+            </a>
+            {% if model and model.image %}
+                <button type="button" class="btn btn-danger" onclick="confirmDeleteImage()">
+                    <i class="fa fa-trash"></i> Remove Image
+                </button>
+            {% endif %}
+        </div>
+    </form>
+{% endblock %}
+
+{% block footer %}
+    {{ super() }}
+    <script>
+        function confirmDeleteImage() {
+            if (confirm('Are you sure you want to remove the current profile image?')) {
+                // Create a hidden form to remove the image
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = '{{ url_for("about.remove_image") if model else "" }}';
+                
+                const csrfToken = document.createElement('input');
+                csrfToken.type = 'hidden';
+                csrfToken.name = 'csrf_token';
+                csrfToken.value = '{{ csrf_token() }}';
+                form.appendChild(csrfToken);
+                
+                document.body.appendChild(form);
+                form.submit();
+            }
+        }
+
+        // Image preview functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageInput = document.querySelector('input[type="file"]');
+            if (imageInput) {
+                imageInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            // Create or update preview
+                            let preview = document.querySelector('.image-preview');
+                            if (!preview) {
+                                preview = document.createElement('div');
+                                preview.className = 'image-preview';
+                                imageInput.parentNode.insertBefore(preview, imageInput.nextSibling);
+                            }
+                            
+                            const img = document.createElement('img');
+                            img.src = e.target.result;
+                            img.alt = 'New image preview';
+                            
+                            preview.innerHTML = '';
+                            preview.appendChild(img);
+                            
+                            // Show preview section
+                            const currentImageSection = document.querySelector('.current-image');
+                            if (currentImageSection) {
+                                currentImageSection.style.display = 'none';
+                            }
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // Character count for bio text
+            const textArea = document.getElementById('text');
+            if (textArea) {
+                const charCount = document.createElement('div');
+                charCount.className = 'help-text';
+                charCount.id = 'char-count';
+                textArea.parentNode.appendChild(charCount);
+                
+                function updateCharCount() {
+                    const length = textArea.value.length;
+                    charCount.textContent = `${length} characters`;
+                    if (length > 1000) {
+                        charCount.style.color = '#dc3545';
+                    } else {
+                        charCount.style.color = '#6c757d';
+                    }
+                }
+                
+                textArea.addEventListener('input', updateCharCount);
+                updateCharCount(); // Initial count
+            }
+        });
+    </script>
+{% endblock %}

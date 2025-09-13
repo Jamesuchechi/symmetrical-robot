@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Page Not Found</title>
+  <style>
+    body {
+      background-color: #212121;
+      color: #ffd700;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 3em;
+      color: #6c5ce7;
+    }
+    a {
+      color: #ffd700;
+      text-decoration: none;
+      border: 1px solid #ffd700;
+      padding: 10px 20px;
+      border-radius: 5px;
+      margin-top: 20px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #6c5ce7;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>404</h1>
+  <p>Oops! The page you are looking for doesn’t exist.</p>
+  <a href="{{ url_for('index') }}">Go Home</a>
+</body>
+</html>
